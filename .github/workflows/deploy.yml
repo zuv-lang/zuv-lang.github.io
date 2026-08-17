@@ -1,0 +1,67 @@
+name: Build and Deploy Docs
+
+on:
+  push:
+    branches:
+      - ui
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout the UI branch
+      - name: Checkout UI
+        uses: actions/checkout@v4
+        with:
+          ref: ui
+
+      # Checkout Markdown documentation
+      - name: Checkout documentation
+        uses: actions/checkout@v4
+        with:
+          repository: zuv-lang/zuv-docs
+          ref: main
+          path: docs-source
+
+      # Copy only Markdown files
+      - name: Copy Markdown documentation
+        run: |
+          rm -rf src/content/docs
+          mkdir -p src/content/docs
+
+          rsync -av \
+            --include='*/' \
+            --include='*.md' \
+            --exclude='*' \
+            docs-source/ \
+            src/content/docs/
+
+          echo "Documentation files:"
+          find src/content/docs -type f -name "*.md"
+
+      # Install dependencies
+      - name: Install dependencies
+        run: npm i
+
+      # Build website
+      - name: Build
+        run: npm run build
+
+      # GitHub Pages SPA fallback
+      - name: Create 404 fallback
+        run: cp dist/index.html dist/404.html
+
+      # Deploy dist to main
+      - name: Deploy to main
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: main
+          publish_dir: ./dist
+          force_orphan: true
