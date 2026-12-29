@@ -71,7 +71,7 @@ function Home() {
         <section className="relative overflow-hidden border-b border-border">
           <div className="bg-grid absolute inset-0 opacity-60" aria-hidden />
           <div
-            className="absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
+            className="absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full opacity-15 blur-3xl"
             style={{ background: "var(--primary)" }}
             aria-hidden
           />
@@ -106,8 +106,8 @@ function Home() {
             <div className="rounded-xl border border-border bg-code shadow-2xl">
               <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
                 <span className="size-2.5 rounded-full bg-destructive/70" />
-                <span className="size-2.5 rounded-full bg-primary/70" />
-                <span className="size-2.5 rounded-full bg-accent/70" />
+                <span className="size-2.5 rounded-full bg-primary/75" />
+                <span className="size-2.5 rounded-full bg-[#c98b2c]/70" />
                 <span className="ml-2 font-mono text-xs text-muted-foreground">main.zv</span>
               </div>
               <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground/90">
