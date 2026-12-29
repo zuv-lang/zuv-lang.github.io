@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Pencil } from "lucide-react";
 import { docs, getAdjacent, getDoc } from "@/lib/docs";
+import { useDocumentSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/docs/$slug")({
   loader: ({ params }) => {
@@ -29,6 +30,13 @@ export const Route = createFileRoute("/docs/$slug")({
 
 function DocPage() {
   const { doc, prev, next } = Route.useLoaderData();
+  useDocumentSeo({
+    title: `${doc.title} — Zuv Docs`,
+    description:
+      doc.description ||
+      `Read the ${doc.title} documentation for the Zuv programming language.`,
+    path: `/docs/${doc.slug}/`,
+  });
 
   return (
     <div className="flex min-w-0 flex-1 gap-10 py-10 lg:pl-10">

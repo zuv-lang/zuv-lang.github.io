@@ -16,8 +16,11 @@ export type Doc = DocMeta & {
 const md = new MarkdownIt({ html: true, linkify: true, typographer: true });
 
 const ZUV_KEYWORDS = [
-  "prnt","lg","mut","ret","obj","wh","fr","brk","cont","asc","awt","spn","jn","wrk",
-  "imp","frm","if","else","in","main","function","let","return",
+  "prnt","lg","inf","wrn","err","let","ret","typ","type","obj","enum","new","self","glb",
+  "wh","fr","brk","cont","sw","try","cth","fin","thr","asc","ascST","awt","spn","jn","wrk",
+  "imp","frm","if","els","in","of","main","macro","pub","extern","unsafe","malloc","free",
+  "size","as","and","or","not","true","false","nil","und","nan","Infinity","panic","exit",
+  "toStr","sym","BigInt","Prm",
 ];
 
 const escapeHtml = (s: string) =>
@@ -37,7 +40,7 @@ function highlight(code: string) {
           new RegExp(`\\b(${ZUV_KEYWORDS.join("|")})\\b`, "g"),
           '<span class="tok-key">$1</span>',
         )
-        .replace(/(-&gt;|&amp;mut|&amp;)/g, '<span class="tok-op">$1</span>');
+        .replace(/(-&gt;|=&gt;|::|&amp;let|&amp;|\?\?|\?\.)/g, '<span class="tok-op">$1</span>');
     })
     .join("");
 }

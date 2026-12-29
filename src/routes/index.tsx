@@ -3,6 +3,7 @@ import { ArrowRight, Cpu, Github, Shield, Terminal, Workflow, Zap } from "lucide
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { docGroups } from "@/lib/docs";
+import { useDocumentSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,7 +34,7 @@ const features = [
   {
     icon: Shield,
     title: "Static borrow checker",
-    body: "Compile-time ownership with & and &mut. Memory safety with zero GC overhead.",
+    body: "Compile-time ownership with & and &let. Memory safety with zero GC overhead.",
   },
   {
     icon: Cpu,
@@ -47,22 +48,31 @@ const features = [
   },
 ];
 
-const sample = `imp str, arr, time, fs
+const sample = `imp str, arr
+
+MAX_ITEMS = 100
 
 main {
     prnt "Welcome to Zuv!"
 
-    mut items = [10, 20]
-    items.psh 30
-    lg items.ln
+    items = [10, 20]
+    items.push 30
+    lg items.len
 
     msg = "Hello World"
-    if msg.cnt "World" {
-        lg msg.ln
+    if msg.contains "World" {
+        lg msg.len
     }
 }`;
 
 function Home() {
+  useDocumentSeo({
+    title: "Zuv — Write Less, Do More | Statically Typed LLVM Language",
+    description:
+      "Zuv is a statically typed, LLVM-compiled programming language with parenthesis-free syntax, a static borrow checker, and native threads.",
+    path: "/",
+  });
+
   return (
     <div className="min-h-screen">
       <SiteHeader />
@@ -137,7 +147,7 @@ function Home() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <h2 className="text-3xl font-semibold tracking-tight">Documentation</h2>
             <p className="mt-2 text-muted-foreground">
-              Generated at build time from the Markdown in this repository.
+              Generated at build time from zuv-lang/zuv-docs.
             </p>
             <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {docGroups.map((group) => (
