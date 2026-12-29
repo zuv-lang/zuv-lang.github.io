@@ -81,6 +81,7 @@ const modules = import.meta.glob("../content/docs/*.md", {
 }) as Record<string, string>;
 
 export const docs: Doc[] = Object.entries(modules)
+  .filter(([path]) => path.split("/").pop()?.toLowerCase() !== "readme.md")
   .map(([path, raw]) => {
     const file = path.split("/").pop()!.replace(/\.md$/, "");
     const orderMatch = /^(\d+)-/.exec(file);

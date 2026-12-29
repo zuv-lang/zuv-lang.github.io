@@ -12,13 +12,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Zuv is a statically typed, LLVM-compiled language with parenthesis-free syntax, a static borrow checker, and native threads.",
+          "Zuv is a statically typed, LLVM-compiled programming language for developers and AI agents — parenthesis-free syntax, a static borrow checker, and native threads.",
       },
       { property: "og:title", content: "Zuv — Write Less, Do More" },
       {
         property: "og:description",
         content:
-          "A modern, self-hosting programming language compiled to native code through an in-process LLVM engine.",
+          "A statically typed, LLVM-compiled programming language built for developers and AI agents, with parenthesis-free syntax and zero GC.",
       },
     ],
   }),
@@ -67,9 +67,9 @@ main {
 
 function Home() {
   useDocumentSeo({
-    title: "Zuv — Write Less, Do More | Statically Typed LLVM Language",
+    title: "Zuv — Write Less, Do More | Programming Language for AI Agents",
     description:
-      "Zuv is a statically typed, LLVM-compiled programming language with parenthesis-free syntax, a static borrow checker, and native threads.",
+      "Zuv is a statically typed, LLVM-compiled programming language for developers and AI agents — parenthesis-free syntax, a static borrow checker, and native threads.",
     path: "/",
   });
 
@@ -96,8 +96,9 @@ function Home() {
                 <span className="text-voltage">do more.</span>
               </h1>
               <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-                Zuv is a statically typed, LLVM-compiled language that strips away syntax ceremony
-                so writing code feels as direct as sending a message.
+                Zuv is a statically typed, LLVM-compiled programming language for developers and AI
+                agents — stripping away syntax ceremony so writing code feels as direct as sending a
+                message.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="gap-2 font-medium">

@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Pencil } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { docs, getAdjacent, getDoc } from "@/lib/docs";
 import { useDocumentSeo } from "@/lib/seo";
 
@@ -92,14 +92,6 @@ function DocPage() {
             </li>
           ))}
         </ul>
-        <a
-          href={`https://github.com/zuv-lang/zuv`}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-6 flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
-        >
-          <Pencil className="size-3.5" /> Edit this page
-        </a>
       </aside>
     </div>
   );
